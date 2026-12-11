@@ -142,6 +142,16 @@
             animation: errorShake 0.3s ease-in-out;
         }
         
+        .kbach-kbach-khmer-05 {
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20id%3D%22Layer_1%22%20version%3D%221.1%22%20viewBox%3D%220%200%201080%201080%22%20width%3D%22150px%22%20height%3D%22150px%22%20color%3D%22%23704321%22%3E%20%3C!--%20Generator%3A%20Adobe%20Illustrator%2030.2.1%2C%20SVG%20Export%20Plug-In%20.%20SVG%20Version%3A%202.1.1%20Build%201)%20--%3E%20%3Cpath%20d%3D%22M540.5%20573.4c-36.2-1.1-67.2%2016-89.3%2043.6-9.4-2.7-16-10.3-21.5-18.3-35.7-51.3-24.2-119.3%208.7-169.7%2025-38.2%2059.6-68.7%20100.4-90.2%2063.7%2036.8%20118.7%2096.5%20127%20169.5%204.7%2040.9-7.2%2081.2-39.2%20109.1-22.6-25.4-50.6-43-86.1-44.1Z%22%20fill%3D%22%23704321%22%2F%3E%20%3Cpath%20d%3D%22M852.2%20746.9c-61.4%2073.8-169.8%20109.6-246.5%2037.9%2047.1-38.8%2057.8-102%2029.7-154.4%2021.8-28.7%2048.3-40.6%2084.6-33.2%2068.1%2013.8%20114.3%2087.2%20132.2%20149.8Z%22%20fill%3D%22%23704321%22%2F%3E%20%3Cpath%20d%3D%22M321.1%20815.7c-37.4-13.2-66.7-36.1-93.3-65.7%2018.1-60.3%2053.2-125%20114.2-148.1%2036.5-13.8%2075-3.1%2099.1%2029.2-29.2%2052.1-15.4%20116.9%2031.2%20154.8-41.9%2038.2-97.9%2047.1-151.2%2029.7Z%22%20fill%3D%22%23704321%22%2F%3E%20%3Cpath%20d%3D%22M628.4%20741.6l-70.2-43.2-1.4-111.6c33.3%206.1%2059.4%2028.9%2072.5%2054.4%2016.6%2032.2%2015.7%2067.2-.9%20100.5Z%22%20fill%3D%22%23704321%22%2F%3E%20%3Cpath%20d%3D%22M519.4%20698.4l-69.5%2043c-16.9-29.6-17.7-66-1.7-99.2%2012.6-26.2%2038.5-49.6%2072.5-55.8l-1.3%20112.1Z%22%20fill%3D%22%23704321%22%2F%3E%20%3Cpath%20d%3D%22M608.4%20768.2l-69.5-44.3-71.4%2043.6c-5.4-5.1-8.7-9.5-11.2-15.6l74.8-46%203-119c.1-2.7%208.9-2.5%209%20.4l3.1%20118.7%2074.7%2046.1c-2.2%206.6-5.9%2010.6-12.6%2016Z%22%20fill%3D%22%23704321%22%2F%3E%20%3Cpath%20d%3D%22M599.9%20779.5c-33.1%2033.7-89.6%2033.4-123.7-.3l61.4-40.6c20.9%2012.3%2040%2024.3%2062.3%2040.9Z%22%20fill%3D%22%23704321%22%2F%3E%20%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        
          ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -255,6 +265,17 @@
                     <i id="sound-icon" class="fa-solid fa-volume-high text-sm"></i>
                 </button>
 
+                <!-- Background Music Toggle & Controls -->
+                <div class="relative flex items-center gap-1" id="bgm-controls-wrapper">
+                    <button type="button" id="btn-bgm-toggle" onclick="toggleBackgroundMusic()" title="បើក/បិទតន្ត្រីកំដរ (Background Music)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/70 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-xs font-extrabold transition">
+                        <i id="bgm-icon" class="fa-solid fa-music text-xs"></i>
+                        <span class="hidden xl:inline" id="bgm-label">Music: OFF</span>
+                    </button>
+                    <button type="button" id="btn-bgm-next" onclick="nextBackgroundTrack()" title="ប្តូរបទតន្ត្រី (Switch Track / YouTube)" class="hidden w-8 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/70 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 items-center justify-center transition">
+                        <i class="fa-solid fa-forward-step text-xs"></i>
+                    </button>
+                </div>
+
                 <button type="button" id="btn-theme" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ (ភ្លឺ/ងងឹត)" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
                     <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
                 </button>
@@ -330,7 +351,8 @@
     <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-5">
 
         <!-- Helper Banner -->
-        <div class="bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 dark:from-slate-900 dark:via-slate-800/90 dark:to-slate-900 border border-amber-200/80 dark:border-amber-900/50 rounded-2xl px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">
+        <div class="relative overflow-hidden bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 dark:from-slate-900 dark:via-slate-800/90 dark:to-slate-900 border border-amber-200/80 dark:border-amber-900/50 rounded-2xl px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">
+            <span class="kbach-kbach-khmer-05 !w-12 !h-12 opacity-20 dark:invert pointer-events-none hidden sm:inline-block shrink-0" aria-hidden="true"></span>
             <div class="flex items-center gap-2.5 text-amber-900 dark:text-amber-200">
                 <span class="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-lightbulb"></i>
@@ -889,7 +911,7 @@
                 </div>
             </div>
 
-            <!-- GAME 0: COIN QUEST RUNNER (TYPING QUEST STYLE) -->
+            <!-- GAME 0: COIN QUEST RUNNER (MARIO STYLE) -->
             <div id="arcade-stage-quest" onclick="focusTypingInput()" class="relative w-full rounded-3xl overflow-hidden border-2 border-slate-700 shadow-xl bg-[#1e2633] text-white cursor-text select-none flex flex-col">
                 <div class="bg-[#18202c] border-b border-slate-700/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="flex flex-wrap items-center gap-3 sm:gap-5">
@@ -980,7 +1002,7 @@
                     </div>
                     <h3 id="quest-overlay-title" class="text-2xl sm:text-3xl font-extrabold mb-2">បេសកកម្មប្រមូលកាក់មាស (Coin Quest)</h3>
                     <p id="quest-overlay-desc" class="text-sm text-slate-300 max-w-md mb-6">
-                        វាយអក្សរ ឬដកឃ្លា (Space) ដើម្បីឱ្យតួអង្គរត់ស៊ីកាក់មាសតាមជួរនីមួយៗ រហូតដល់ទង់ជ័យក្រហម!
+                        វាយអក្សរ ឬដកឃ្លា (Space) ដើម្បីឱ្យតួអង្គលោតបុកប្រអប់មាស (?) តាមជួរនីមួយៗ រហូតដល់ប្រាសាទ!
                     </p>
                     <button type="button" onclick="startQuestGame(); event.stopPropagation();" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-extrabold text-base shadow-lg shadow-amber-500/30 transition transform hover:scale-105 flex items-center gap-2">
                         <i class="fa-solid fa-play"></i> ចាប់ផ្តើមបេសកកម្ម (Start Quest)
@@ -1192,6 +1214,9 @@
             <!-- Step 3: Official Printable Score Certificate -->
             <div id="exam-certificate-area" class="hidden bg-white dark:bg-slate-900 rounded-3xl border-2 border-amber-500 p-6 sm:p-10 shadow-xl flex-col gap-6">
                 <div class="text-center border-b-2 border-amber-200 dark:border-amber-900/60 pb-5">
+                    <div class="flex justify-center -mt-3 -mb-2">
+                        <span class="kbach-kbach-khmer-05 !w-20 !h-20 dark:invert" aria-hidden="true"></span>
+                    </div>
                     <div class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">ព្រះរាជាណាចក្រកម្ពុជា — ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
                     <h3 id="cert-main-heading" class="khmer-moul text-xl sm:text-2xl text-slate-900 dark:text-white mt-2">វិញ្ញាបនបត្រលទ្ធផលប្រឡងវាយអត្ថបទប្រចាំខែ</h3>
                     <p id="cert-sub-heading" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Official Monthly Khmer Typing Examination Score Report</p>
@@ -1348,11 +1373,38 @@
         <span id="toast-text">បានចម្លងពិន្ទុរួចរាល់!</span>
     </div>
 
+    <!-- Floating Mini Music & YouTube Playlist Dock (Bottom-Left) -->
+    <div id="bgm-mini-dock" class="hidden fixed bottom-4 left-4 z-50 w-72 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl border border-purple-500/50 shadow-2xl overflow-hidden">
+        <div class="px-3.5 py-2 bg-purple-950/90 border-b border-purple-800/60 flex items-center justify-between text-xs">
+            <span class="font-extrabold text-purple-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-music text-amber-400 animate-bounce"></i>
+                <span id="bgm-dock-title">Study & Mario BGM</span>
+            </span>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="switchBgmSource()" title="ប្តូររវាងភ្លេង Built-in និង YouTube" class="px-2 py-0.5 rounded bg-purple-700 hover:bg-purple-600 text-[10px] font-bold">
+                    <span id="bgm-source-label">YouTube</span>
+                </button>
+                <button type="button" onclick="toggleBackgroundMusic()" title="បិទតន្ត្រី" class="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-slate-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div id="yt-iframe-wrapper" class="w-full h-36 bg-black relative">
+            <iframe id="yt-bgm-iframe" class="w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <div class="px-3 py-1.5 bg-slate-950/90 flex items-center justify-between text-[10px] text-slate-400">
+            <span>🔊 ភ្លេងកំពុងលេង (Built-in + YT)</span>
+            <a href="https://www.youtube.com/watch?v=DSWYAclv2I8&list=PLQwRmTwWx0uaoRXVcKbUDW0wm8G_WJzDI" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:underline font-bold">
+                បើកក្នុង YouTube ↗
+            </a>
+        </div>
+    </div>
+
     <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
     <script>
         /* ============================================================================
-                   1. KHMER NiDA STANDARD KEYBOARD MAPPING (QWERTY -> KHMER NORMAL & SHIFT)
-                   ============================================================================ */
+                           1. KHMER NiDA STANDARD KEYBOARD MAPPING (QWERTY -> KHMER NORMAL & SHIFT)
+                           ============================================================================ */
         const NIDA_KEY_MAP = {
             Backquote: {
                 normal: '«',
@@ -3583,10 +3635,136 @@
             focusTypingInput();
         }
 
-        function toggleTheme() {
-            state.darkMode = !state.darkMode;
-            document.documentElement.classList.toggle('dark', state.darkMode);
-            document.getElementById('theme-icon').className = state.darkMode ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+        /* ============================================================================
+           5A. BACKGROUND MUSIC ENGINE (BUILT-IN MARIO/STUDY MELODY + YOUTUBE DOCK)
+           ============================================================================ */
+        let bgmPlaying = false;
+        let bgmIntervalId = null;
+        let bgmStepIdx = 0;
+        let bgmTrackIdx = 0;
+
+        // Track 0: Cheerful Mario-inspired Chiptune Melody | Track 1: Calm Study Piano/Lo-fi Melody
+        const BGM_TRACKS = [{
+            name: 'Mario Adventure BGM',
+            tempoMs: 185,
+            type: 'triangle',
+            notes: [
+                659.25, 659.25, 0, 659.25, 0, 523.25, 659.25, 0,
+                783.99, 0, 0, 0, 392.00, 0, 0, 0,
+                523.25, 0, 0, 392.00, 0, 0, 329.63, 0,
+                440.00, 0, 493.88, 0, 466.16, 440.00, 0, 392.00,
+                659.25, 783.99, 880.00, 0, 698.46, 783.99, 0, 659.25,
+                0, 523.25, 587.33, 493.88, 0, 0, 0, 0
+            ]
+        }, {
+            name: 'Calm Khmer Study Melody',
+            tempoMs: 320,
+            type: 'sine',
+            notes: [
+                261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 0,
+                293.66, 349.23, 440.00, 587.33, 523.25, 440.00, 349.23, 0,
+                261.63, 329.63, 392.00, 493.88, 523.25, 587.33, 659.25, 0,
+                523.25, 392.00, 329.63, 293.66, 261.63, 0, 0, 0
+            ]
+        }];
+
+        function playBgmNote(freq, type) {
+            if (!freq || freq <= 0) return;
+            try {
+                if (!audioCtx) audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.17);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.18);
+            } catch (e) {}
+        }
+
+        function startBuiltInBgmLoop() {
+            clearInterval(bgmIntervalId);
+            bgmStepIdx = 0;
+            const track = BGM_TRACKS[bgmTrackIdx] || BGM_TRACKS[0];
+            const dockTitle = document.getElementById('bgm-dock-title');
+            if (dockTitle) dockTitle.textContent = track.name;
+
+            bgmIntervalId = setInterval(() => {
+                if (!bgmPlaying) return;
+                const activeTrack = BGM_TRACKS[bgmTrackIdx] || BGM_TRACKS[0];
+                const note = activeTrack.notes[bgmStepIdx % activeTrack.notes.length];
+                playBgmNote(note, activeTrack.type);
+                bgmStepIdx++;
+            }, track.tempoMs);
+        }
+
+        function updateBgmUi(playing) {
+            bgmPlaying = playing;
+            const btn = document.getElementById('btn-bgm-toggle');
+            const icon = document.getElementById('bgm-icon');
+            const label = document.getElementById('bgm-label');
+            const nextBtn = document.getElementById('btn-bgm-next');
+            const dock = document.getElementById('bgm-mini-dock');
+            const iframe = document.getElementById('yt-bgm-iframe');
+            if (!btn || !icon || !label) return;
+
+            if (playing) {
+                btn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 border border-purple-500 text-white text-xs font-extrabold shadow-sm transition';
+                icon.className = 'fa-solid fa-volume-high text-xs animate-pulse';
+                label.textContent = 'Music: ON';
+                if (nextBtn) {
+                    nextBtn.classList.remove('hidden');
+                    nextBtn.classList.add('flex');
+                }
+                if (dock) dock.classList.remove('hidden');
+                if (iframe && !iframe.src) {
+                    iframe.src = 'https://www.youtube.com/embed/DSWYAclv2I8?list=PLQwRmTwWx0uaoRXVcKbUDW0wm8G_WJzDI&autoplay=1&loop=1';
+                }
+            } else {
+                btn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/70 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-xs font-extrabold transition';
+                icon.className = 'fa-solid fa-music text-xs';
+                label.textContent = 'Music: OFF';
+                if (nextBtn) {
+                    nextBtn.classList.add('hidden');
+                    nextBtn.classList.remove('flex');
+                }
+                if (dock) dock.classList.add('hidden');
+                if (iframe) iframe.src = '';
+            }
+        }
+
+        function toggleBackgroundMusic() {
+            if (bgmPlaying) {
+                clearInterval(bgmIntervalId);
+                updateBgmUi(false);
+                showToast('បានបិទតន្ត្រីកំដរ (Music OFF)');
+            } else {
+                updateBgmUi(true);
+                startBuiltInBgmLoop();
+                showToast('កំពុងចាក់តន្ត្រីកំដរ (Music ON)');
+            }
+            focusTypingInput();
+        }
+
+        function nextBackgroundTrack() {
+            bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length;
+            if (bgmPlaying) {
+                startBuiltInBgmLoop();
+                showToast(`ប្តូរបទតន្ត្រី៖ ${BGM_TRACKS[bgmTrackIdx].name}`);
+            }
+            focusTypingInput();
+        }
+
+        function switchBgmSource() {
+            const wrapper = document.getElementById('yt-iframe-wrapper');
+            const label = document.getElementById('bgm-source-label');
+            if (!wrapper || !label) return;
+            wrapper.classList.toggle('hidden');
+            label.textContent = wrapper.classList.contains('hidden') ? 'Show YT' : 'Hide YT';
             focusTypingInput();
         }
 
@@ -4758,7 +4936,8 @@
             running: false, score: 0, coins: 0, lives: 4, misses: 0, combo: 1,
             lines: [], lineIdx: 0, charIdx: 0,
             startTime: 0, timerId: null, animId: null,
-            heroVisualX: 0, eatPopups: [], frameCount: 0
+            heroVisualX: 0, heroJumpY: 0, heroVy: 0,
+            hitBlocks: {}, eatPopups: [], frameCount: 0
         };
 
         const defenseCanvas = document.getElementById('defense-canvas');
@@ -4911,7 +5090,7 @@
             else if (state.activeArcadeGame === 'memory') handleMemoryInput(char);
         }
 
-        /* --- GAME 0: COIN QUEST RUNNER (TYPING QUEST STYLE) --- */
+        /* --- GAME 0: COIN QUEST RUNNER (MARIO STYLE) --- */
         function buildQuestVirtualKeyboard() {
             const container = document.getElementById('quest-virtual-keyboard');
             if (!container) return;
@@ -4980,6 +5159,9 @@
             questState.charIdx = 0;
             questState.startTime = Date.now();
             questState.heroVisualX = 0;
+            questState.heroJumpY = 0;
+            questState.heroVy = 0;
+            questState.hitBlocks = {};
             questState.eatPopups = [];
 
             document.getElementById('quest-overlay').classList.add('hidden');
@@ -5101,6 +5283,8 @@
                 questState.coins++;
                 questState.score += 5 * questState.combo;
                 questState.combo = Math.min(8, questState.combo + 1);
+                questState.heroVy = -8.5;
+                questState.hitBlocks[questState.charIdx] = 1.0;
                 questState.eatPopups.push({ idx: questState.charIdx, alpha: 1, dy: 0 });
                 questState.charIdx++;
 
@@ -5113,6 +5297,9 @@
                         questState.lineIdx++;
                         questState.charIdx = 0;
                         questState.heroVisualX = 0;
+                        questState.heroJumpY = 0;
+                        questState.heroVy = 0;
+                        questState.hitBlocks = {};
                         questState.eatPopups = [];
                         showToast(`បញ្ចប់ជួរទី ${questState.lineIdx}! បន្តទៅជួរបន្ទាប់!`);
                     } else {
@@ -5149,91 +5336,164 @@
             const h = questCanvas.height;
             questState.frameCount++;
 
-            questCtx.fillStyle = '#18202c';
+            const skyGrad = questCtx.createLinearGradient(0, 0, 0, h);
+            skyGrad.addColorStop(0, '#38bdf8');
+            skyGrad.addColorStop(1, '#7dd3fc');
+            questCtx.fillStyle = skyGrad;
             questCtx.fillRect(0, 0, w, h);
 
-            questCtx.fillStyle = '#202a3a';
+            const groundY = h - 34;
+
+            const drawCloud = (cx, cy, scale) => {
+                questCtx.fillStyle = '#ffffff';
+                questCtx.beginPath();
+                questCtx.arc(cx, cy, 14 * scale, 0, Math.PI * 2);
+                questCtx.arc(cx + 14 * scale, cy - 5 * scale, 17 * scale, 0, Math.PI * 2);
+                questCtx.arc(cx + 30 * scale, cy, 14 * scale, 0, Math.PI * 2);
+                questCtx.fill();
+            };
+            const drift = (questState.frameCount * 0.25) % (w + 160);
+            drawCloud((w * 0.18 - drift + w + 160) % (w + 160) - 60, 34, 0.9);
+            drawCloud((w * 0.56 - drift + w + 160) % (w + 160) - 60, 26, 1.1);
+            drawCloud((w * 0.86 - drift + w + 160) % (w + 160) - 60, 40, 0.85);
+
+            questCtx.fillStyle = '#16a34a';
             questCtx.beginPath();
-            questCtx.arc(w * 0.22, h - 34, 72, Math.PI, 0);
-            questCtx.arc(w * 0.65, h - 34, 95, Math.PI, 0);
+            questCtx.arc(w * 0.16, groundY, 64, Math.PI, 0);
+            questCtx.arc(w * 0.62, groundY, 85, Math.PI, 0);
             questCtx.fill();
 
-            const groundY = h - 34;
-            questCtx.fillStyle = '#7c3f2c';
+            questCtx.fillStyle = '#4ade80';
+            questCtx.beginPath();
+            questCtx.arc(w * 0.36, groundY, 16, Math.PI, 0);
+            questCtx.arc(w * 0.36 + 18, groundY, 21, Math.PI, 0);
+            questCtx.arc(w * 0.36 + 36, groundY, 15, Math.PI, 0);
+            questCtx.fill();
+
+            questCtx.fillStyle = '#b45309';
             questCtx.fillRect(0, groundY, w, 34);
-            questCtx.fillStyle = '#a1553b';
-            questCtx.fillRect(0, groundY, w, 5);
-            questCtx.strokeStyle = '#4a2216';
+            questCtx.fillStyle = '#22c55e';
+            questCtx.fillRect(0, groundY, w, 6);
+            questCtx.strokeStyle = '#78350f';
             questCtx.lineWidth = 1.5;
-            for (let bx = 0; bx < w; bx += 28) {
-                questCtx.strokeRect(bx, groundY + 5, 28, 14);
-                questCtx.strokeRect(bx - 14, groundY + 19, 28, 15);
+            for (let bx = 0; bx < w; bx += 26) {
+                questCtx.strokeRect(bx, groundY + 6, 26, 14);
+                questCtx.strokeRect(bx - 13, groundY + 20, 26, 14);
             }
 
-            const flagX = w - 65;
-            questCtx.fillStyle = '#f8fafc';
-            questCtx.fillRect(flagX, groundY - 62, 4, 62);
-            questCtx.fillStyle = '#ef4444';
+            const castleX = w - 68;
+            questCtx.fillStyle = '#d97706';
+            questCtx.fillRect(castleX, groundY - 46, 46, 46);
+            questCtx.fillStyle = '#b45309';
+            for (let b = 0; b < 4; b++) {
+                questCtx.fillRect(castleX + b * 12, groundY - 54, 8, 8);
+            }
+            questCtx.fillStyle = '#1e293b';
             questCtx.beginPath();
-            questCtx.moveTo(flagX + 4, groundY - 60);
-            questCtx.lineTo(flagX + 26, groundY - 50);
-            questCtx.lineTo(flagX + 4, groundY - 40);
+            questCtx.arc(castleX + 23, groundY - 12, 10, Math.PI, 0);
+            questCtx.fillRect(castleX + 13, groundY - 12, 20, 12);
+            questCtx.fill();
+
+            const flagX = w - 92;
+            questCtx.fillStyle = '#f8fafc';
+            questCtx.fillRect(flagX, groundY - 72, 4, 72);
+            questCtx.fillStyle = '#facc15';
+            questCtx.beginPath();
+            questCtx.arc(flagX + 2, groundY - 74, 5, 0, Math.PI * 2);
+            questCtx.fill();
+            questCtx.fillStyle = '#22c55e';
+            questCtx.beginPath();
+            questCtx.moveTo(flagX + 4, groundY - 70);
+            questCtx.lineTo(flagX + 26, groundY - 60);
+            questCtx.lineTo(flagX + 4, groundY - 50);
             questCtx.closePath();
             questCtx.fill();
 
             const line = questState.lines[questState.lineIdx] || '';
             const startX = 95;
-            const endX = Math.max(startX + 120, flagX - 45);
+            const endX = Math.max(startX + 120, flagX - 42);
             const stepX = line.length > 1 ? (endX - startX) / (line.length - 1) : 40;
+            const blockY = groundY - 68;
 
             questCtx.font = 'bold 14px "Noto Sans Khmer", Inter, sans-serif';
             questCtx.textAlign = 'center';
             questCtx.textBaseline = 'middle';
 
-            for (let i = questState.charIdx; i < line.length; i++) {
+            for (let i = 0; i < line.length; i++) {
                 const cx = startX + i * stepX;
-                const bob = Math.sin(questState.frameCount * 0.08 + i * 0.5) * 2.5;
-                const cy = groundY - 22 + bob;
                 const isNext = i === questState.charIdx;
-                const radius = isNext ? 16 : 12;
+                const isDone = i < questState.charIdx;
+                let bounceOffset = 0;
+                if (questState.hitBlocks[i] > 0) {
+                    bounceOffset = -Math.sin(questState.hitBlocks[i] * Math.PI) * 10;
+                    questState.hitBlocks[i] = Math.max(0, questState.hitBlocks[i] - 0.08);
+                }
+                const by = blockY + bounceOffset;
+                const size = isNext ? 28 : 24;
 
-                questCtx.fillStyle = isNext ? '#facc15' : '#f59e0b';
-                questCtx.beginPath();
-                questCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-                questCtx.fill();
+                if (isDone) {
+                    questCtx.fillStyle = '#92400e';
+                    questCtx.fillRect(cx - size / 2, by - size / 2, size, size);
+                    questCtx.strokeStyle = '#451a03';
+                    questCtx.lineWidth = 2;
+                    questCtx.strokeRect(cx - size / 2, by - size / 2, size, size);
+                } else {
+                    questCtx.fillStyle = isNext ? '#facc15' : '#f59e0b';
+                    questCtx.fillRect(cx - size / 2, by - size / 2, size, size);
+                    questCtx.strokeStyle = isNext ? '#ffffff' : '#78350f';
+                    questCtx.lineWidth = isNext ? 2.5 : 2;
+                    questCtx.strokeRect(cx - size / 2, by - size / 2, size, size);
 
-                questCtx.strokeStyle = isNext ? '#fef08a' : '#fde68a';
-                questCtx.lineWidth = isNext ? 3 : 1.5;
-                questCtx.stroke();
+                    questCtx.fillStyle = '#78350f';
+                    questCtx.fillRect(cx - size / 2 + 2, by - size / 2 + 2, 2, 2);
+                    questCtx.fillRect(cx + size / 2 - 4, by - size / 2 + 2, 2, 2);
 
-                questCtx.fillStyle = '#1e293b';
-                const ch = line[i];
-                questCtx.fillText(ch === ' ' ? '␣' : ch, cx, cy + 1);
+                    questCtx.fillStyle = '#1e293b';
+                    const ch = line[i];
+                    questCtx.fillText(ch === ' ' ? '␣' : ch, cx, by + 1);
+                }
 
                 if (isNext) {
                     questCtx.fillStyle = '#fef08a';
+                    questCtx.strokeStyle = '#78350f';
+                    questCtx.lineWidth = 2.5;
                     questCtx.font = 'bold 10px Inter, sans-serif';
-                    questCtx.fillText('EAT ▼', cx, cy - 24);
+                    questCtx.strokeText('JUMP ▼', cx, by - 22);
+                    questCtx.fillText('JUMP ▼', cx, by - 22);
                     questCtx.font = 'bold 14px "Noto Sans Khmer", Inter, sans-serif';
                 }
             }
 
-            const targetHeroX = Math.max(36, startX + questState.charIdx * stepX - 38);
+            if (questState.heroJumpY < 0 || questState.heroVy < 0) {
+                questState.heroJumpY += questState.heroVy;
+                questState.heroVy += 0.95;
+                if (questState.heroJumpY >= 0) {
+                    questState.heroJumpY = 0;
+                    questState.heroVy = 0;
+                }
+            }
+
+            const targetHeroX = Math.max(36, startX + questState.charIdx * stepX - 24);
             if (questState.heroVisualX === 0) questState.heroVisualX = targetHeroX;
-            questState.heroVisualX += (targetHeroX - questState.heroVisualX) * 0.22;
+            questState.heroVisualX += (targetHeroX - questState.heroVisualX) * 0.24;
 
             const hx = questState.heroVisualX;
-            const hy = groundY - 36;
+            const runBob = questState.heroJumpY === 0 ? Math.abs(Math.sin(questState.frameCount * 0.18)) * 2 : 0;
+            const hy = groundY - 36 + questState.heroJumpY - runBob;
 
-            questCtx.fillStyle = '#ef4444';
-            questCtx.fillRect(hx - 11, hy, 22, 7);
-            questCtx.fillRect(hx - 8, hy - 4, 18, 5);
+            questCtx.fillStyle = '#dc2626';
+            questCtx.fillRect(hx - 11, hy, 22, 6);
+            questCtx.fillRect(hx - 8, hy - 4, 19, 5);
             questCtx.fillStyle = '#fde68a';
-            questCtx.fillRect(hx - 9, hy + 7, 18, 12);
+            questCtx.fillRect(hx - 9, hy + 6, 18, 12);
             questCtx.fillStyle = '#0f172a';
-            questCtx.fillRect(hx + 3, hy + 10, 3, 3);
+            questCtx.fillRect(hx + 3, hy + 9, 3, 3);
+            questCtx.fillStyle = '#451a03';
+            questCtx.fillRect(hx + 1, hy + 13, 9, 3);
+            questCtx.fillStyle = '#dc2626';
+            questCtx.fillRect(hx - 11, hy + 18, 22, 6);
             questCtx.fillStyle = '#2563eb';
-            questCtx.fillRect(hx - 10, hy + 19, 20, 12);
+            questCtx.fillRect(hx - 10, hy + 20, 20, 11);
             questCtx.fillStyle = '#facc15';
             questCtx.fillRect(hx - 5, hy + 22, 3, 3);
             questCtx.fillRect(hx + 3, hy + 22, 3, 3);
@@ -5244,12 +5504,16 @@
             for (let p = questState.eatPopups.length - 1; p >= 0; p--) {
                 const pop = questState.eatPopups[p];
                 const px = startX + pop.idx * stepX;
-                pop.dy -= 1.2;
-                pop.alpha -= 0.035;
+                pop.dy -= 2.2;
+                pop.alpha -= 0.032;
                 questCtx.globalAlpha = Math.max(0, pop.alpha);
-                questCtx.fillStyle = '#fef08a';
-                questCtx.font = 'bold 12px Inter, sans-serif';
-                questCtx.fillText('+5', px, groundY - 40 + pop.dy);
+                questCtx.fillStyle = '#facc15';
+                questCtx.beginPath();
+                questCtx.ellipse(px, blockY - 18 + pop.dy, 6, 10, 0, 0, Math.PI * 2);
+                questCtx.fill();
+                questCtx.strokeStyle = '#78350f';
+                questCtx.lineWidth = 1.5;
+                questCtx.stroke();
                 questCtx.globalAlpha = 1;
                 if (pop.alpha <= 0) questState.eatPopups.splice(p, 1);
             }
