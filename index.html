@@ -106,6 +106,44 @@
         .race-error-shake {
             animation: errorShake 0.3s ease-in-out;
         }
+        /* ==================== CHRISTMAS VIBE STYLES ==================== */
+        @keyframes snowFall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0.9; }
+            50% { transform: translateY(50vh) translateX(18px) rotate(180deg); opacity: 0.85; }
+            100% { transform: translateY(108vh) translateX(-12px) rotate(360deg); opacity: 0.2; }
+        }
+        .xmas-snowflake {
+            position: fixed;
+            top: -20px;
+            color: #38bdf8;
+            text-shadow: 0 0 6px rgba(56, 189, 248, 0.75), 0 0 2px rgba(255, 255, 255, 0.9);
+            pointer-events: none;
+            user-select: none;
+            z-index: 35;
+            animation-name: snowFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        .dark .xmas-snowflake {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+        }
+        .dark .xmas-snowflake {
+            color: #ffffff;
+        }
+        @keyframes xmasTwinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.82); }
+        }
+        .xmas-light-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            animation: xmasTwinkle 1.4s ease-in-out infinite;
+        }
+        body.xmas-mode header {
+            border-bottom-color: rgba(220, 38, 38, 0.35);
+        }
         .kbach-kbach-khmer-05 {
             display: inline-block;
             width: 150px;
@@ -156,7 +194,10 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-500 selection:text-white xmas-mode">
+
+    <!-- Falling Snow Overlay (Non-blocking) -->
+    <div id="xmas-snow-layer" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true"></div>
 
     <!-- ==================== TOP NAVIGATION BAR ==================== -->
     <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
@@ -164,8 +205,9 @@
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Brand Logo -->
             <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchMode('lessons')">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-amber-500/25 khmer-display">
+                <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-red-500 via-amber-500 to-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-red-500/25 khmer-display">
                     ក
+                    <span id="xmas-santa-hat" class="absolute -top-3 -right-2 text-base select-none pointer-events-none drop-shadow">🎅</span>
                 </div>
                 <div>
                     <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">
@@ -245,6 +287,12 @@
                     <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
                 </button>
 
+                <!-- Christmas Vibe Toggle -->
+                <button type="button" id="btn-xmas-toggle" onclick="toggleChristmasVibe()" title="បើក/បិទបរិយាកាសបុណ្យណូអែល (Christmas Vibe)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-900/70 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-xs font-extrabold transition">
+                    <span>🎄</span>
+                    <span class="hidden xl:inline" id="xmas-status-label">Xmas: ON</span>
+                </button>
+
                 <!-- One-Click Software Update Dropdown -->
                 <div class="relative" id="update-menu-wrapper">
                     <button type="button" id="btn-update-menu" onclick="toggleUpdateDropdown(event)" title="ធ្វើបច្ចុប្បន្នភាពកម្មវិធី (Update App)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/70 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-extrabold transition">
@@ -320,7 +368,7 @@
                     </button>
                     <button type="button" id="nav-kids" onclick="switchMode('kids')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0">
                         <i class="fa-solid fa-shapes text-pink-500"></i>
-                        <span>កុមារ (50 Pics)</span>
+                        <span>កុមារ (99 Pics)</span>
                     </button>
                     <button type="button" id="nav-race" onclick="switchMode('race')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0">
                         <i class="fa-solid fa-gauge-high text-sky-500"></i>
@@ -337,6 +385,8 @@
                 </nav>
             </div>
         </div>
+        <!-- Glowing Christmas Lights String -->
+        <div id="xmas-lights-bar" class="h-3 w-full overflow-hidden flex items-center justify-around px-2 bg-gradient-to-r from-red-50/70 via-emerald-50/70 to-red-50/70 dark:from-red-950/30 dark:via-emerald-950/30 dark:to-red-950/30 border-t border-red-200/40 dark:border-red-900/40"></div>
     </header>
 
     <!-- Hidden Input for Reliable Mobile & Desktop Key Capture -->
@@ -588,10 +638,15 @@
                     <button type="button" data-kidcat="food" onclick="filterKidCategory('food')" class="kid-cat-btn px-3 py-1.5 rounded-lg font-bold text-slate-600 dark:text-slate-300">🍎 ផ្លែឈើ</button>
                     <button type="button" data-kidcat="school" onclick="filterKidCategory('school')" class="kid-cat-btn px-3 py-1.5 rounded-lg font-bold text-slate-600 dark:text-slate-300">📚 សាលារៀន</button>
                     <button type="button" data-kidcat="nature" onclick="filterKidCategory('nature')" class="kid-cat-btn px-3 py-1.5 rounded-lg font-bold text-slate-600 dark:text-slate-300">☀️ ធម្មជាតិ</button>
+                    <button type="button" data-kidcat="calendar" onclick="filterKidCategory('calendar')" class="kid-cat-btn px-3 py-1.5 rounded-lg font-bold text-slate-600 dark:text-slate-300">📅 ថ្ងៃ និងខែ</button>
                 </div>
 
                 <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-extrabold text-amber-700 dark:text-amber-300">
-                    <i class="fa-solid fa-star text-amber-500 mr-1"></i>ផ្កាយកុមារ: <span id="kid-stars-count">0</span> | កាតទី: <span id="kid-card-progress">1 / 50</span>
+                    <i class="fa-solid fa-star text-amber-500 mr-1"></i>ផ្កាយកុមារ: <span id="kid-stars-count">0</span> | កាតទី: <span id="kid-card-progress">1 / 99</span>
+                </div>
+
+                <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-extrabold text-amber-700 dark:text-amber-300">
+                    <i class="fa-solid fa-star text-amber-500 mr-1"></i>ផ្កាយកុមារ: <span id="kid-stars-count">0</span> | កាតទី: <span id="kid-card-progress">1 / 80</span>
                 </div>
             </div>
 
@@ -654,7 +709,7 @@
                 <!-- Right Picture Grid -->
                 <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col gap-3">
                     <div class="flex items-center justify-between">
-                        <span class="font-extrabold text-sm text-pink-600 dark:text-pink-400"><i class="fa-solid fa-images mr-1.5"></i>ជ្រើសរើសរូបភាព (50 Picture Cards)</span>
+                        <span class="font-extrabold text-sm text-pink-600 dark:text-pink-400"><i class="fa-solid fa-images mr-1.5"></i>ជ្រើសរើសរូបភាព (99 Picture Cards)</span>
                         <button type="button" onclick="randomKidCard()" class="px-2.5 py-1 rounded-lg bg-pink-50 dark:bg-pink-950 text-pink-600 text-xs font-bold hover:bg-pink-100">
                             <i class="fa-solid fa-shuffle mr-1"></i>ចៃដន្យ
                         </button>
@@ -1062,10 +1117,11 @@
             <!-- Setup Card -->
             <div id="exam-setup-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm max-w-3xl w-full mx-auto flex flex-col gap-5">
                 <div class="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-                    <span class="kbach-kbach-khmer-05 !w-14 !h-14 shrink-0" aria-hidden="true"></span>
+                    <img src="sps-logo.png" alt="Sovannaphumi School Logo" class="w-16 h-16 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                    <span class="kbach-kbach-khmer-05 !w-14 !h-14 shrink-0 hidden" aria-hidden="true"></span>
                     <div>
                         <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">ប្រព័ន្ធប្រឡងវាយអត្ថបទប្រចាំខែ</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">បញ្ចូលព័ត៌មានសិស្ស ជ្រើសរើសវិញ្ញាសា និងរយៈពេលដើម្បីចាប់ផ្តើមប្រឡង</p>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">សាលារៀនសុវណ្ណភូមិ • Sovannaphumi School (SPS)</p>
                     </div>
                 </div>
 
@@ -1121,10 +1177,10 @@
 
             <!-- Official Exam Certificate -->
             <div id="exam-certificate-area" class="hidden flex-col items-center gap-5 bg-white dark:bg-slate-900 border-4 border-double border-amber-500 rounded-3xl p-8 sm:p-10 shadow-xl max-w-3xl w-full mx-auto text-center">
-                <span class="kbach-kbach-khmer-05 !w-24 !h-24" aria-hidden="true"></span>
+                <img src="sps-logo.png" alt="Sovannaphumi School Logo" class="w-28 h-28 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                <span class="kbach-kbach-khmer-05 !w-24 !h-24 hidden" aria-hidden="true"></span>
                 <div class="khmer-moul text-xl sm:text-2xl text-amber-700 dark:text-amber-400">វិញ្ញាបនបត្រលទ្ធផលប្រឡងវាយអត្ថបទ</div>
-                <div class="text-xs font-bold tracking-widest uppercase text-slate-400">Official Typing Examination Certificate</div>
-
+                <div class="text-xs font-bold tracking-widest uppercase text-slate-400">Sovannaphumi School • Official Typing Examination Certificate</div>
                 <div class="w-full grid grid-cols-2 sm:grid-cols-3 gap-3 text-left bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl text-xs sm:text-sm">
                     <div><span class="text-slate-400">ឈ្មោះសិស្ស:</span> <strong id="cert-name" class="block text-slate-900 dark:text-white"></strong></div>
                     <div><span class="text-slate-400">អត្តលេខ:</span> <strong id="cert-id" class="block text-slate-900 dark:text-white"></strong></div>
@@ -1398,7 +1454,7 @@
                 { code: 'KeyL', finger: 'ring-r', w: 'w-12' },
                 { code: 'Semicolon', finger: 'pinky-r', w: 'w-12' },
                 { code: 'Quote', finger: 'pinky-r', w: 'w-12' },
-                { code: 'Enter', finger: 'pinky-r', w: 'w-20', special: true, label: 'Enter ↵' }
+                { code: 'Enter', finger: 'pinky-r', w: 'w-20', special: true, label: '↵ Enter' }
             ],
             [
                 { code: 'ShiftLeft', finger: 'pinky-l', w: 'w-24', special: true, label: '⇧ Shift' },
@@ -1415,7 +1471,7 @@
                 { code: 'ShiftRight', finger: 'pinky-r', w: 'w-24', special: true, label: '⇧ Shift' }
             ],
             [
-                { code: 'Space', finger: 'thumb', w: 'w-80', special: true, label: 'Spacebar (ដកឃ្លា)' }
+                { code: 'Space', finger: 'thumb', w: 'w-72 sm:w-96', special: true, label: 'Spacebar (ដកឃ្លា)' }
             ]
         ];
 
@@ -1491,7 +1547,56 @@
             { id: 'tree', cat: 'nature', kh: 'ដើមឈើ', en: 'tree', emoji: '🌳' },
             { id: 'flower', cat: 'nature', kh: 'ផ្កា', en: 'flower', emoji: '🌸' },
             { id: 'cloud', cat: 'nature', kh: 'ពពក', en: 'cloud', emoji: '☁️' },
-            { id: 'rain', cat: 'nature', kh: 'ភ្លៀង', en: 'rain', emoji: '🌧️' }
+            { id: 'rain', cat: 'nature', kh: 'ភ្លៀង', en: 'rain', emoji: '🌧️' },
+            { id: 'lion', cat: 'animals', kh: 'តោ', en: 'lion', emoji: '🦁' },
+            { id: 'horse', cat: 'animals', kh: 'សេះ', en: 'horse', emoji: '🐴' },
+            { id: 'sheep', cat: 'animals', kh: 'ចៀម', en: 'sheep', emoji: '🐑' },
+            { id: 'rooster', cat: 'animals', kh: 'មាន់', en: 'chicken', emoji: '🐔' },
+            { id: 'snake', cat: 'animals', kh: 'ពស់', en: 'snake', emoji: '🐍' },
+            { id: 'bear', cat: 'animals', kh: 'ខ្លាឃ្មុំ', en: 'bear', emoji: '🐻' },
+            { id: 'panda', cat: 'animals', kh: 'ផេនដា', en: 'panda', emoji: '🐼' },
+            { id: 'ant', cat: 'animals', kh: 'ស្រមោច', en: 'ant', emoji: '🐜' },
+            { id: 'shrimp', cat: 'animals', kh: 'បង្គា', en: 'shrimp', emoji: '🦐' },
+            { id: 'coconut', cat: 'food', kh: 'ដូង', en: 'coconut', emoji: '🥥' },
+            { id: 'strawberry', cat: 'food', kh: 'ស្ត្របឺរី', en: 'berry', emoji: '🍓' },
+            { id: 'lemon', cat: 'food', kh: 'ក្រូចឆ្មារ', en: 'lemon', emoji: '🍋' },
+            { id: 'corn', cat: 'food', kh: 'ពោត', en: 'corn', emoji: '🌽' },
+            { id: 'tomato', cat: 'food', kh: 'ប៉េងប៉ោះ', en: 'tomato', emoji: '🍅' },
+            { id: 'chili', cat: 'food', kh: 'ម្ទេស', en: 'chili', emoji: '🌶️' },
+            { id: 'cake', cat: 'food', kh: 'នំខេក', en: 'cake', emoji: '🎂' },
+            { id: 'soup', cat: 'food', kh: 'សម្ល', en: 'soup', emoji: '🍲' },
+            { id: 'notebook', cat: 'school', kh: 'សៀវភៅសរសេរ', en: 'note', emoji: '📓' },
+            { id: 'scissors', cat: 'school', kh: 'កន្ត្រៃ', en: 'scissor', emoji: '✂️' },
+            { id: 'laptop', cat: 'school', kh: 'កុំព្យូទ័រ', en: 'laptop', emoji: '💻' },
+            { id: 'phone', cat: 'school', kh: 'ទូរស័ព្ទ', en: 'phone', emoji: '📱' },
+            { id: 'bus', cat: 'school', kh: 'ឡានក្រុង', en: 'bus', emoji: '🚌' },
+            { id: 'plane', cat: 'school', kh: 'យន្តហោះ', en: 'plane', emoji: '✈️' },
+            { id: 'boat', cat: 'school', kh: 'ទូក', en: 'boat', emoji: '⛵' },
+            { id: 'rainbow', cat: 'nature', kh: 'ឥន្ទធនូ', en: 'rainbow', emoji: '🌈' },
+            { id: 'fire', cat: 'nature', kh: 'ភ្លើង', en: 'fire', emoji: '🔥' },
+            { id: 'mountain', cat: 'nature', kh: 'ភ្នំ', en: 'mountain', emoji: '⛰️' },
+            { id: 'river', cat: 'nature', kh: 'ទន្លេ', en: 'river', emoji: '🌊' },
+            { id: 'leaf', cat: 'nature', kh: 'ស្លឹកឈើ', en: 'leaf', emoji: '🍃' },
+            { id: 'earth', cat: 'nature', kh: 'ផែនដី', en: 'earth', emoji: '🌍' },
+            { id: 'mon', cat: 'calendar', kh: 'ច័ន្ទ', en: 'monday', emoji: '📅' },
+            { id: 'tue', cat: 'calendar', kh: 'អង្គារ', en: 'tuesday', emoji: '📆' },
+            { id: 'wed', cat: 'calendar', kh: 'ពុធ', en: 'wednesday', emoji: '🗓️' },
+            { id: 'thu', cat: 'calendar', kh: 'ព្រហស្បតិ៍', en: 'thursday', emoji: '📅' },
+            { id: 'fri', cat: 'calendar', kh: 'សុក្រ', en: 'friday', emoji: '📆' },
+            { id: 'sat', cat: 'calendar', kh: 'សៅរ៍', en: 'saturday', emoji: '🗓️' },
+            { id: 'sun_day', cat: 'calendar', kh: 'អាទិត្យ', en: 'sunday', emoji: '🌞' },
+            { id: 'jan', cat: 'calendar', kh: 'មករា', en: 'january', emoji: '1️⃣' },
+            { id: 'feb', cat: 'calendar', kh: 'កុម្ភៈ', en: 'february', emoji: '2️⃣' },
+            { id: 'mar', cat: 'calendar', kh: 'មីនា', en: 'march', emoji: '3️⃣' },
+            { id: 'apr', cat: 'calendar', kh: 'មេសា', en: 'april', emoji: '4️⃣' },
+            { id: 'may', cat: 'calendar', kh: 'ឧសភា', en: 'may', emoji: '5️⃣' },
+            { id: 'jun', cat: 'calendar', kh: 'មិថុនា', en: 'june', emoji: '6️⃣' },
+            { id: 'jul', cat: 'calendar', kh: 'កក្កដា', en: 'july', emoji: '7️⃣' },
+            { id: 'aug', cat: 'calendar', kh: 'សីហា', en: 'august', emoji: '8️⃣' },
+            { id: 'sep', cat: 'calendar', kh: 'កញ្ញា', en: 'september', emoji: '9️⃣' },
+            { id: 'oct', cat: 'calendar', kh: 'តុលា', en: 'october', emoji: '🔟' },
+            { id: 'nov', cat: 'calendar', kh: 'វិច្ឆិកា', en: 'november', emoji: '🗓️' },
+            { id: 'dec', cat: 'calendar', kh: 'ធ្នូ', en: 'december', emoji: '🎄' }
         ];
 
         const FINGER_NAMES = {
@@ -1660,21 +1765,53 @@
             try { updateHeaderStats(); } catch (e) {}
             try { initArcadeCanvases(); } catch (e) {}
             try { setupKeyboardListeners(); } catch (e) {}
+            try { initChristmasVibe(); } catch (e) {}
             try { focusTypingInput(); } catch (e) {}
         }
         window.bootTypingMasterApp = bootTypingMasterApp;
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => bootTypingMasterApp(false));
-        } else {
-            bootTypingMasterApp(false);
+        /* ==================== CHRISTMAS VIBE CONTROLLER ==================== */
+        let xmasEnabled = true;
+        function initChristmasVibe() {
+            const snowLayer = document.getElementById('xmas-snow-layer');
+            const lightsBar = document.getElementById('xmas-lights-bar');
+            if (lightsBar && lightsBar.childElementCount === 0) {
+                const colors = ['#ef4444', '#22c55e', '#facc15', '#38bdf8', '#f472b6'];
+                for (let i = 0; i < 28; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'xmas-light-dot';
+                    const c = colors[i % colors.length];
+                    dot.style.backgroundColor = c;
+                    dot.style.boxShadow = `0 0 8px ${c}`;
+                    dot.style.animationDelay = `${(i % 6) * 0.22}s`;
+                    lightsBar.appendChild(dot);
+                }
+            }
+            if (snowLayer && snowLayer.childElementCount === 0) {
+                const flakes = ['❄', '❅', '❆', '•'];
+                for (let i = 0; i < 26; i++) {
+                    const f = document.createElement('span');
+                    f.className = 'xmas-snowflake';
+                    f.textContent = flakes[i % flakes.length];
+                    f.style.left = `${Math.random() * 100}vw`;
+                    f.style.fontSize = `${10 + Math.random() * 14}px`;
+                    f.style.animationDuration = `${7 + Math.random() * 9}s`;
+                    f.style.animationDelay = `${-Math.random() * 12}s`;
+                    snowLayer.appendChild(f);
+                }
+            }
         }
-
-        function toggleTheme() {
-            state.darkMode = !state.darkMode;
-            document.documentElement.classList.toggle('dark', state.darkMode);
-            const icon = document.getElementById('theme-icon');
-            if (icon) icon.className = state.darkMode ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+        function toggleChristmasVibe() {
+            xmasEnabled = !xmasEnabled;
+            document.body.classList.toggle('xmas-mode', xmasEnabled);
+            const snowLayer = document.getElementById('xmas-snow-layer');
+            const lightsBar = document.getElementById('xmas-lights-bar');
+            const hat = document.getElementById('xmas-santa-hat');
+            const label = document.getElementById('xmas-status-label');
+            if (snowLayer) snowLayer.classList.toggle('hidden', !xmasEnabled);
+            if (lightsBar) lightsBar.classList.toggle('hidden', !xmasEnabled);
+            if (hat) hat.classList.toggle('hidden', !xmasEnabled);
+            if (label) label.textContent = xmasEnabled ? 'Xmas: ON' : 'Xmas: OFF';
             focusTypingInput();
         }
 
@@ -3031,6 +3168,13 @@
             const txt = `លទ្ធផលប្រឡង: ${document.getElementById('cert-name').textContent} | ${document.getElementById('cert-wpm').textContent} WPM | ${document.getElementById('cert-acc').textContent} | ${document.getElementById('cert-score').textContent}`;
             navigator.clipboard?.writeText(txt);
             showToast('បានចម្លងពិន្ទុរួចរាល់!');
+        }
+
+        // Auto-boot the app & Christmas snow immediately on load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => bootTypingMasterApp(false));
+        } else {
+            bootTypingMasterApp(false);
         }
     </script>
 </body>
