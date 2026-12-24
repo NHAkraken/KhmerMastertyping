@@ -126,6 +126,13 @@
             background: rgba(148, 163, 184, 0.4);
             border-radius: 9999px;
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
         @media print {
             body * {
                 visibility: hidden;
@@ -152,36 +159,36 @@
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-500 selection:text-white">
 
     <!-- ==================== TOP NAVIGATION BAR ==================== -->
-    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-2 lg:gap-4">
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <!-- Row 1: Brand, Language Switcher & Global Controls -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Brand Logo -->
             <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchMode('lessons')">
-                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-white font-bold text-xl lg:text-2xl shadow-md shadow-amber-500/25 khmer-display">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-amber-500/25 khmer-display">
                     ក
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg lg:text-xl leading-tight tracking-tight text-slate-900 dark:text-white">
+                    <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">
                         Khmer & GEP <span class="text-amber-600 dark:text-amber-400">Typing</span>
                     </h1>
-                    <p id="brand-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">អ្នកជំនាញវាយអក្សរខ្មែរ & English GEP</p>
+                    <p id="brand-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:block">អ្នកជំនាញវាយអក្សរខ្មែរ & English GEP</p>
                 </div>
             </div>
 
-            <!-- Language Track Switcher (Khmer vs English GEP) -->
-            <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0 shadow-inner">
-                <button type="button" id="track-kh-btn" onclick="switchLanguageTrack('kh')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-amber-500 text-white shadow-sm">
-                    🇰🇭 ខ្មែរ
+            <!-- Language Track Switcher (Clean KH / EN Pill Badges) -->
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 shrink-0">
+                <button type="button" id="track-kh-btn" onclick="switchLanguageTrack('kh')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-amber-500 text-white shadow-sm">
+                    <span class="px-1 py-0.5 rounded bg-white/25 text-[10px] leading-none">KH</span>
+                    <span>ខ្មែរ</span>
                 </button>
-                <button type="button" id="track-en-btn" onclick="switchLanguageTrack('en')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                    🇬🇧 English (GEP)
+                <button type="button" id="track-en-btn" onclick="switchLanguageTrack('en')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <span class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px] leading-none">EN</span>
+                    <span>English <span class="hidden md:inline">(GEP)</span></span>
                 </button>
             </div>
 
-            <!-- Mode Navigation Tabs -->
-            <nav class="flex items-center bg-slate-100/90 dark:bg-slate-800/90 p-1 lg:p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-x-auto">
-                <button type="button" id="nav-lessons" onclick="switchMode('lessons')" class="flex items-center gap-2 px-3 lg:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-sm shrink-0">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>មេរៀន</span>
+            <!-- Global Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 </button>
                 <button type="button" id="nav-books" onclick="switchMode('books')" class="flex items-center gap-2 px-3 lg:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shrink-0">
                     <i class="fa-solid fa-book-open text-teal-500"></i>
@@ -229,7 +236,7 @@
                         <i id="bgm-icon" class="fa-solid fa-music text-xs"></i>
                         <span class="hidden xl:inline" id="bgm-label">Music: OFF</span>
                     </button>
-                    <button type="button" id="btn-bgm-next" onclick="nextBackgroundTrack()" title="ប្តូរបទតន្ត្រី (Switch Track / YouTube)" class="hidden w-8 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/70 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 items-center justify-center transition">
+                    <button type="button" id="btn-bgm-next" onclick="nextBackgroundTrack()" title="ប្តូរបទតន្ត្រី (Switch Track)" class="hidden w-8 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/70 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 items-center justify-center transition">
                         <i class="fa-solid fa-forward-step text-xs"></i>
                     </button>
                 </div>
@@ -296,6 +303,38 @@
                     </div>
                     <input type="file" id="app-update-file-input" accept=".html,.htm,.json" class="hidden" onchange="handleUpdateFileChosen(event)">
                 </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Dedicated Clean Mode Navigation Tabs (No Clipping, No Scrollbar) -->
+        <div class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2">
+                <nav class="flex items-center justify-start md:justify-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button type="button" id="nav-lessons" onclick="switchMode('lessons')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-400 shadow-sm border border-amber-200/80 dark:border-amber-700/50 shrink-0">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>មេរៀន</span>
+                    </button>
+                    <button type="button" id="nav-books" onclick="switchMode('books')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0">
+                        <i class="fa-solid fa-book-open text-teal-500"></i>
+                        <span>សៀវភៅពុម្ព</span>
+                    </button>
+                    <button type="button" id="nav-kids" onclick="switchMode('kids')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0">
+                        <i class="fa-solid fa-shapes text-pink-500"></i>
+                        <span>កុមារ (50 Pics)</span>
+                    </button>
+                    <button type="button" id="nav-race" onclick="switchMode('race')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0">
+                        <i class="fa-solid fa-gauge-high text-sky-500"></i>
+                        <span>ប្រណាំងល្បឿន</span>
+                    </button>
+                    <button type="button" id="nav-game" onclick="switchMode('game')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0">
+                        <i class="fa-solid fa-gamepad text-purple-500"></i>
+                        <span>ហ្គេម (6 Games)</span>
+                    </button>
+                    <button type="button" id="nav-exam" onclick="switchMode('exam')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0">
+                        <i class="fa-solid fa-file-signature text-emerald-500"></i>
+                        <span>ប្រឡងប្រចាំខែ</span>
+                    </button>
+                </nav>
             </div>
         </div>
     </header>
@@ -1167,24 +1206,24 @@
                     </div>
                     <i class="fa-solid fa-download text-sm text-emerald-600 dark:text-emerald-400"></i>
                 </button>
-
-                <a href="https://github.com/NHAkraken/KhmerMastertyping/releases/latest" target="_blank" rel="noopener noreferrer" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between transition">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg shrink-0">
-                            <i class="fa-brands fa-windows"></i>
-                        </div>
-                        <div>
-                            <div class="text-sm font-extrabold text-slate-900 dark:text-white">៣. ទាញយកកម្មវិធី Windows (.exe Installer)</div>
-                            <div class="text-[11px] text-slate-500 dark:text-slate-400">សម្រាប់ប្រព័ន្ធប្រតិបត្តិការ Windows 10 / 11 (64-bit)</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-sm text-sky-600 dark:text-sky-400"></i>
-                </a>
+    <!-- Floating Mini Music Dock (Bottom-Left) -->
+    <div id="bgm-mini-dock" class="hidden fixed bottom-4 left-4 z-50 w-64 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl border border-purple-500/50 shadow-2xl overflow-hidden">
+        <div class="px-3.5 py-2.5 bg-purple-950/90 flex items-center justify-between text-xs">
+            <span class="font-extrabold text-purple-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-music text-amber-400 animate-bounce"></i>
+                <span id="bgm-dock-title">Mario Adventure BGM</span>
+            </span>
+            <div class="flex items-center gap-1">
+                <button type="button" onclick="nextBackgroundTrack()" title="ប្តូរបទតន្ត្រី" class="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-purple-200">
+                    <i class="fa-solid fa-forward-step text-[10px]"></i>
+                </button>
+                <button type="button" onclick="toggleBackgroundMusic()" title="បិទតន្ត្រី" class="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-slate-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-
-            <div id="pwa-manual-tip" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
-                <strong>វិធីដំឡើងដោយដៃ៖</strong> នៅលើ Chrome ឬ Edge សូមចុចលើសញ្ញា <i class="fa-solid fa-laptop-medical mx-0.5"></i> នៅខាងស្តាំរបារអាសយដ្ឋាន (Address Bar) ឬចុច <strong>⋮ → Cast, save, and share → Install page as app</strong>។
-            </div>
+        </div>
+        <div class="px-3.5 py-1.5 bg-slate-950/90 flex items-center justify-between text-[10px] text-slate-400">
+            <span>🔊 ភ្លេងកំពុងលេង (Built-in Offline)</span>
         </div>
     </div>
 
@@ -1801,11 +1840,11 @@
             const khBtn = document.getElementById('track-kh-btn');
             const enBtn = document.getElementById('track-en-btn');
             if (track === 'kh') {
-                khBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-amber-500 text-white shadow-sm';
-                enBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300';
+                khBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-amber-500 text-white shadow-sm';
+                enBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
             } else {
-                enBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-sky-600 text-white shadow-sm';
-                khBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300';
+                enBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-sky-600 text-white shadow-sm';
+                khBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
             }
             const examSelect = document.getElementById('exam-month-select');
             if (examSelect) examSelect.innerHTML = getActiveMonthlyExams().map((ex, i) => `<option value="${i}">${ex.month}</option>`).join('');
@@ -1844,10 +1883,10 @@
                 if (!view || !navBtn) return;
                 if (m === newMode) {
                     view.classList.remove('hidden'); view.classList.add('flex');
-                    navBtn.className = 'flex items-center gap-2 px-3 lg:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-sm shrink-0';
+                    navBtn.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-400 shadow-sm border border-amber-200/80 dark:border-amber-700/50 shrink-0';
                 } else {
                     view.classList.add('hidden'); view.classList.remove('flex');
-                    navBtn.className = 'flex items-center gap-2 px-3 lg:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shrink-0';
+                    navBtn.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all border border-transparent shrink-0';
                 }
             });
             if (newMode === 'lessons') resetCurrentLesson();
@@ -1899,17 +1938,15 @@
         }
         function toggleBackgroundMusic() {
             bgmPlaying = !bgmPlaying;
-            const label = document.getElementById('bgm-label'), dock = document.getElementById('bgm-mini-dock'), iframe = document.getElementById('yt-bgm-iframe'), nextBtn = document.getElementById('btn-bgm-next');
+            const label = document.getElementById('bgm-label'), dock = document.getElementById('bgm-mini-dock'), nextBtn = document.getElementById('btn-bgm-next');
             if (bgmPlaying) {
                 label.textContent = 'Music: ON'; dock.classList.remove('hidden');
                 if (nextBtn) { nextBtn.classList.remove('hidden'); nextBtn.classList.add('flex'); }
-                if (iframe && !iframe.src) iframe.src = 'https://www.youtube.com/embed/DSWYAclv2I8?list=PLQwRmTwWx0uaoRXVcKbUDW0wm8G_WJzDI&autoplay=1&loop=1';
                 startBuiltInBgmLoop();
             } else {
                 clearInterval(bgmIntervalId);
                 label.textContent = 'Music: OFF'; dock.classList.add('hidden');
                 if (nextBtn) { nextBtn.classList.add('hidden'); nextBtn.classList.remove('flex'); }
-                if (iframe) iframe.src = '';
             }
             focusTypingInput();
         }
